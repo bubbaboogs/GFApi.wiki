@@ -1,0 +1,27 @@
+The easiest way to create a new item using GFApi is to make a new script in your BepInEx project. (I like to call mine ModItems.cs but you can name it anything).
+
+Next, add "using GFApi.Creation;" to the top of the script. This allows us to use GFApi's functions for creating a new item.
+
+After that, make a class in the script (you can name it whatever you'd like). This is where we'll be adding the items.
+
+Now, to actually add the items, you need to type "public static Item itemName = Items.CreateItem()".
+
+Items is a class inside of GFApi, and CreateItem() is a function that does what you'd expect, creates an item.
+
+There are a couple different variables you can use to create an item, I'll list them below.
+
+|Variables | Functions |
+|---------|----------|
+| itemName | The name that appears in-game when holding the item.|
+| technicalName | The name that's used to refer to the item in code. |
+| itemSprite | The sprite that's used in-game for the item. |
+| sellAmount | The amount of glim this item sells for. |
+| rarity | The rarity of the item (changes the text color). |
+| isPlantable | Determines whether the item can be planted like a seed. |
+| isEdible | Determines whether the item can be eaten by a gelli. |
+
+The final code for adding an item should look something like this:
+
+`public static Item lifeGem = Items.CreateItem("Life Gem", "life_gem", HelperFunctions.LoadSpriteFromFile(Path.Combine(Plugin.sprPath,"life_gem.png")), 120, rarity:0, false, true);`
+
+If you don't know what LoadSpriteFromFile is, check the "Loading Sprites" page on the wiki.
