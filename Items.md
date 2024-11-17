@@ -25,3 +25,15 @@ The final code for adding an item should look something like this:
 `public static Item lifeGem = Items.CreateItem("Life Gem", "life_gem", HelperFunctions.LoadSpriteFromFile(Path.Combine(Plugin.sprPath,"life_gem.png")), 120, rarity:0, false, true);`
 
 If you don't know what LoadSpriteFromFile is, check the "Loading Sprites" page on the wiki.
+
+But wait, we may have the item added to our mod, but it's not being registered into the game's database.
+
+To fix this, you can either call `Items.RegisterItem(item);` for each item OR do it the easier way and in your ModItems.cs script make a function called RegisterModItems().
+
+Then, in RegisterModItems(), add this code:
+
+`List<Item> modItems = [];`
+
+ `Items.RegisterItems(modItems);`
+
+Then, just add your item variable's name to the list like this: `List<Item> modItems = [LifeGem]` and you're done! GFApi handles the rest of it for you.
