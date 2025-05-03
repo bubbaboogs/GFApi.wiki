@@ -12,6 +12,6 @@ You could write out the path manually, but BepInEx provides an easier way for us
 
 Simply add these two lines to your mod and it makes it 10x easier to get the path of the sprite.
 
-Add `public static string sprPath` to the top of your plugin's main script file, and add `sprPath = Path.Combine(Paths.PluginPath, MyPluginInfo.PLUGIN_GUIDE, "Sprites"` to the Awake function of your plugin's main script file.
+Add `public static string sprPath` to the top of your plugin's main script file, and add `sprPath = Path.Combine(Paths.PluginPath, MyPluginInfo.PLUGIN_GUIDE, "Sprites")` to the Awake function of your plugin's main script file.
 
 Now you can simply type `HelperFunctions.LoadSpriteFromFile(Path.Combine(Plugin.sprPath, "filename.png")` to load an image for your mod! (or texture if you need it)
