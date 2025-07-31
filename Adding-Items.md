@@ -1,3 +1,4 @@
+# Adding Items
 The easiest way to create a new item using GFApi is to make a new script in your BepInEx project. (I like to call mine ModItems.cs but you can name it anything).
 
 Next, add "using GFApi.Creation;" to the top of the script. This allows us to use GFApi's functions for creating a new item.
